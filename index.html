@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大學生實習交流活動｜活動回顧</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Palette */
+            --primary-orange: #FF9A9E;
+            --primary-gradient: linear-gradient(135deg, #FF9A9E 0%, #f6d365 100%);
+            --accent-gold: #f6d365;
+            --text-dark: #4A4A4A;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            font-family: 'Noto Serif TC', serif; /* 設定全局為明體 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.9; /* 明體行距再大一點點更舒服 */
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+            position: relative;
+        }
+
+        /* --- Background Effects (Global) --- */
+        .bg-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fecfef, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Bubbles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: floatUp linear infinite;
+            bottom: -150px;
+            z-index: -1;
+        }
+
+        /* Floating Icons - Increased density */
+        .float-icon {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.18); /* 稍微增加一點透明度 */
+            animation: floatIcon 12s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+        }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* --- Components --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 165, 0, 0.6), 0 2px 5px rgba(0,0,0,0.1);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (min-width: 768px) {
+            .glass-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 40px rgba(255, 154, 158, 0.3);
+                border-color: rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+            font-weight: 600; /* 明體稍微加粗一點比較好讀 */
+        }
+        
+        .text-content h4 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #d35400;
+        }
+
+        /* --- 1. Hero Section (拼貼風格) --- */
+        .hero {
+            position: relative;
+            height: 90vh; /* 稍微調降高度 */
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Collage Background Layer */
+        .hero-collage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .collage-img {
+            position: absolute;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border: 3px solid rgba(255,255,255,0.8);
+            object-fit: cover;
+            opacity: 0.85;
+            transition: all 1s ease-in-out;
+            animation: collageFloat 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes collageFloat {
+            0% { transform: translateY(0) rotate(var(--r, 0deg)) scale(1); }
+            100% { transform: translateY(-15px) rotate(var(--r, 0deg)) scale(1.02); }
+        }
+
+        /* Desktop Collage Positioning */
+        .c-img-1 { top: 10%; left: 5%; width: 300px; height: 200px; --r: -5deg; animation-delay: 0s; }
+        .c-img-2 { top: 15%; right: 8%; width: 280px; height: 350px; --r: 8deg; animation-delay: 1s; z-index: 2;}
+        .c-img-3 { bottom: 10%; left: 15%; width: 350px; height: 250px; --r: 3deg; animation-delay: 0.5s; z-index: 1;}
+        .c-img-4 { bottom: 5%; right: 12%; width: 250px; height: 250px; --r: -10deg; animation-delay: 1.5s; }
+
+        /* Mobile Collage Positioning (Smaller & pushed back) */
+        @media (max-width: 768px) {
+            .collage-img { opacity: 0.5; border-width: 2px; }
+            .c-img-1 { width: 180px; height: 120px; top: 5%; left: -10%; }
+            .c-img-2 { width: 160px; height: 200px; top: 10%; right: -5%; }
+            .c-img-3 { width: 200px; height: 150px; bottom: 5%; left: -5%; }
+            .c-img-4 { width: 150px; height: 150px; bottom: 2%; right: -10%; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 3rem;
+            /* 加一個毛玻璃背景讓文字在拼貼圖上更清楚 */
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3), 0 0 20px rgba(255, 154, 158, 0.5);
+            letter-spacing: 3px;
+        }
+
+        .hero h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- 2. Hosts Section (含展開功能) --- */
+        .people-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .person-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.8);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            flex-shrink: 0; /* 防止被壓縮 */
+        }
+
+        .person-info {
+            width: 100%;
+        }
+
+        .person-info h3 {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #d35400;
+            font-size: 1.5rem;
+        }
+
+        /* Expandable Content Styles */
+        .thoughts-block {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease-in-out, opacity 0.4s ease-in-out;
+            opacity: 0;
+        }
+
+        .thoughts-block.active {
+            max-height: 1500px; /* 足夠大的高度以容納內容 */
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        .read-more-container {
+            text-align: center;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .read-more-btn {
+            background: var(--primary-gradient);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            color: white;
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .read-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 154, 158, 0.6);
+        }
+        
+        .read-more-btn i {
+            transition: transform 0.3s ease;
+        }
+        
+        .read-more-btn.active i {
+            transform: rotate(180deg);
+        }
+
+
+        /* --- Events Section --- */
+        .event-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .event-header {
+            padding: 1.5rem 2rem 0.5rem 2rem;
+            background: rgba(255,255,255,0.4);
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #d35400;
+            margin-bottom: 0.5rem;
+            border-left: 5px solid #ff9a9e;
+            padding-left: 12px;
+        }
+
+        .event-swiper {
+            width: 100%;
+            height: 300px;
+        }
+        
+        .event-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Speakers */
+        .speakers-container {
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .speakers-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .speaker-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90px;
+        }
+
+        .speaker-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 8px;
+        }
+
+        .speaker-tag {
+            font-size: 0.75rem;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            color: #d35400;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .speaker-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* --- Testimonials --- */
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid rgba(255, 230, 200, 0.5);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            height: 320px; /* 稍微增加高度適應明體 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            position: relative;
+            z-index: 2;
+            font-size: 1.05rem;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.3;
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            z-index: 1;
+        }
+
+        /* --- Footer & Outro --- */
+        .outro {
+            text-align: center;
+            padding: 5rem 1rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .outro h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+             font-family: 'Noto Serif TC', serif;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            font-size: 0.95rem;
+            color: #4a4a4a;
+            font-weight: 600;
+        }
+
+        .footer a {
+            color: #d35400;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .footer a::after {
+             content: '';
+             position: absolute;
+             width: 100%;
+             height: 2px;
+             bottom: -2px;
+             left: 0;
+             background: #d35400;
+             transform: scaleX(0);
+             transition: transform 0.3s ease;
+        }
+        
+        .footer a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* --- Responsive Styles --- */
+        @media (min-width: 768px) {
+            .people-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .person-card {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 2.5rem;
+            }
+            
+            .person-info {
+                text-align: left;
+            }
+            
+            .person-info h3, .person-info h4 {
+                text-align: left;
+            }
+            
+             .read-more-container {
+                text-align: left;
+            }
+
+            .hero h1 { font-size: 4rem; }
+        }
+
+        /* Swiper Customization */
+        .swiper-pagination-bullet {
+            background: rgba(255,255,255,0.5);
+            opacity: 1;
+        }
+        .swiper-pagination-bullet-active {
+            background: var(--accent-gold) !important;
+            width: 12px;
+            height: 12px;
+        }
+        
+        .event-swiper .swiper-pagination-bullet-active {
+            background: #d35400 !important;
+        }
+        
+        .swiper-button-next, .swiper-button-prev {
+            color: #fff !important;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            background: rgba(255,255,255,0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+        }
+        
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-fixed" id="bg-fixed">
+        </div>
+
+    <header class="hero">
+        <div class="hero-collage">
+            <img src="assets/hero/hero-01.jpg" alt="Hero Collage 1" class="collage-img c-img-1">
+            <img src="assets/hero/hero-02.jpg" alt="Hero Collage 2" class="collage-img c-img-2">
+            <img src="assets/hero/hero-03.jpg" alt="Hero Collage 3" class="collage-img c-img-3">
+            <img src="assets/hero/hero-04.jpg" alt="Hero Collage 4" class="collage-img c-img-4">
+        </div>
+
+        <div class="hero-content reveal">
+            <h1>大學生實習交流活動</h1>
+            <h3>專屬於大學生的實體交流與成長活動</h3>
+        </div>
+    </header>
+
+    <section class="container" style="margin-top: 5rem;">
+        <h2 class="section-title">主辦團隊</h2>
+        
+        <div class="people-grid">
+            <div class="glass-card person-card reveal">
+                <img src="assets/people/host-coco.jpg" alt="Coco" class="avatar">
+                <div class="person-info">
+                    <h3>主辦人｜COCO</h3>
+                    <div class="intro-block text-content">
+                        <h4>【介紹】</h4>
+                        <p>現職美國 SaaS 新創，擔任 Growth Marketing。</p>
+                        <p>大學時累積 4 個實習及 4 個校園大使，跨足硬體、軟體科技業、醫美業等。</p>
+                        <p>畢業後 5 個月裸辭接案，平時熱愛辦活動。<br>IG：coco.career</p>
+                    </div>
+                    
+                    <div class="read-more-container">
+                        <button class="read-more-btn" onclick="toggleThoughts(this)">
+                            <span>閱讀辦活動的初衷</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+
+                    <div class="thoughts-block text-content">
+                        <h4>【為什麼想要辦？】</h4>
+                        <p>大四時，我開始參加實體讀書會和交流活動，而我那個總是年紀最小，唯一的大學生。</p>
+                        <p>通過深度的交流與人脈建立，我獲得了意想不到的收穫與資源。</p>
+                        <p>成為自由工作者後，也持續感受到實體活動的力量和溫暖。</p>
+                        <p>因此，我希望有更多大學生也可以一起體驗，通過參加實體活動的學習與交流，共同快速成長。</p>
+                        <p>也許在未來，可以成為彼此的力量。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card person-card reveal">
+                <img src="assets/people/ta-dayu.jpg" alt="Dayu" class="avatar">
+                <div class="person-info">
+                    <h3>活動助教｜大魚</h3>
+                    <div class="intro-block text-content">
+                        <h4>【介紹】</h4>
+                        <p>中興行銷系大四學生。6 月中旬，投遞 9 個職缺，獲得 5 場面試，收穫 3 個 offer。</p>
+                        <p>現在是 Dcard 實習生，也是 104、Logitech 校園大使。</p>
+                        <p>經營 1.7 萬的自媒體，也喜歡辦活動、比賽。</p>
+                    </div>
+
+                    <div class="read-more-container">
+                        <button class="read-more-btn" onclick="toggleThoughts(this)">
+                            <span>閱讀大魚的心聲</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+
+                    <div class="thoughts-block text-content">
+                        <h4>【我眼中的「大學生實習交流活動」？】</h4>
+                        <p>今年年初，決定不讀碩的我，開始想去實習，因緣際會在 3/2 的場次遇見了 Coco，當了助教。</p>
+                        <p>一開始，我完全不懂履歷、作品集、面試技巧，在每一次活動中汲取經驗，不斷修正自己的方向。</p>
+                        <p>認識了不同領域的強者，甚至是職涯上的貴人，在 Coco 旁邊，漸漸蛻變成一個更完整的「行銷人」。</p>
+                        <p>在你眼中⋯⋯<br>你可能覺得「人脈」這個詞僅僅是在創造焦慮，你可能覺得「交流」這個詞無疑是在浪費時間。</p>
+                        <p>在我眼中⋯⋯<br>泰戈爾的《用生命影響生命》，就是我要給你的解答。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="margin-top: 4rem;">
+        <h2 class="section-title">活動回顧</h2>
+        
+        <div class="glass-card event-card reveal">
+            <div class="event-header">
+                <div class="event-title">03/02｜打造中英履歷</div>
+            </div>
+            <div class="swiper event-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0302-a1.jpg" class="event-img" alt="a1"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0302-a2.jpg" class="event-img" alt="a2"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0302-group.jpg" class="event-img" alt="group"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+            <div class="speakers-container">
+                <div class="speakers-grid">
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0302-01.jpg" alt="Jasmine" class="speaker-avatar">
+                        <span class="speaker-tag">#中文履歷</span>
+                        <span class="speaker-name">Jasmine</span>
+                    </div>
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0302-02.jpg" alt="ERIN" class="speaker-avatar">
+                        <span class="speaker-tag">#英文履歷</span>
+                        <span class="speaker-name">ERIN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card event-card reveal">
+            <div class="event-header">
+                <div class="event-title">03/29｜行銷人職涯規劃</div>
+            </div>
+            <div class="swiper event-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0329-a1.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0329-a2.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0329-group.jpg" class="event-img"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+            <div class="speakers-container">
+                <div class="speakers-grid">
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0329-01.jpg" alt="Dennis" class="speaker-avatar">
+                        <span class="speaker-tag">#數據分析</span>
+                        <span class="speaker-name">Dennis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card event-card reveal">
+            <div class="event-header">
+                <div class="event-title">05/31｜斜槓接案場</div>
+            </div>
+            <div class="swiper event-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0531-a1.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0531-a2.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0531-group.jpg" class="event-img"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+            <div class="speakers-container">
+                <div class="speakers-grid">
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0531-01.jpg" alt="Anita" class="speaker-avatar">
+                        <span class="speaker-tag">#接案心法</span>
+                        <span class="speaker-name">Anita</span>
+                    </div>
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0531-02.jpg" alt="丁丁" class="speaker-avatar">
+                        <span class="speaker-tag">#自媒體</span>
+                        <span class="speaker-name">丁丁</span>
+                    </div>
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0531-03.jpg" alt="Angel" class="speaker-avatar">
+                        <span class="speaker-tag">#韓國代購</span>
+                        <span class="speaker-name">Angel</span>
+                    </div>
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0531-04.jpg" alt="Coco" class="speaker-avatar">
+                        <span class="speaker-tag">#大學接案</span>
+                        <span class="speaker-name">Coco</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card event-card reveal">
+            <div class="event-header">
+                <div class="event-title">07/12｜Z世代 & Y世代的跨界交流：一日師徒計劃</div>
+            </div>
+            <div class="swiper event-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0712-a1.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0712-a2.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0712-group.jpg" class="event-img"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+            <div class="speakers-container">
+                <div class="speakers-grid">
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0712-01.jpg" alt="Kim" class="speaker-avatar">
+                        <span class="speaker-tag">#Y世代對談</span>
+                        <span class="speaker-name">Kim</span>
+                    </div>
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0712-02.jpg" alt="Coco" class="speaker-avatar">
+                        <span class="speaker-tag">#Z世代對談</span>
+                        <span class="speaker-name">Coco</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card event-card reveal">
+            <div class="event-header">
+                <div class="event-title">08/24｜行銷人工作大解密</div>
+            </div>
+            <div class="swiper event-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0824-a1.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0824-a2.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-0824-group.jpg" class="event-img"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+            <div class="speakers-container">
+                <div class="speakers-grid">
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0824-01.jpg" alt="Jasmine" class="speaker-avatar">
+                        <span class="speaker-tag">#網站行銷</span>
+                        <span class="speaker-name">Jasmine</span>
+                    </div>
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0824-02.jpg" alt="立崴" class="speaker-avatar">
+                        <span class="speaker-tag">#廣告投放</span>
+                        <span class="speaker-name">立崴</span>
+                    </div>
+                    <div class="speaker-item">
+                        <img src="assets/speakers/speaker-2025-0824-03.jpg" alt="威凱" class="speaker-avatar">
+                        <span class="speaker-tag">#關鍵字</span>
+                        <span class="speaker-name">威凱</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card event-card reveal">
+            <div class="event-header">
+                <div class="event-title">10/18｜行銷人專屬：一日師徒計劃</div>
+            </div>
+            <div class="swiper event-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="assets/events/event-2025-1018-a1.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-1018-a2.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-1018-group.jpg" class="event-img"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+
+        <div class="glass-card event-card reveal">
+            <div class="event-header">
+                <div class="event-title">12/20｜Y 在 Z 起玩行銷：行銷人的聖誕 Party</div>
+            </div>
+            <div class="swiper event-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="assets/events/event-2025-1220-a1.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-1220-a2.jpg" class="event-img"></div>
+                    <div class="swiper-slide"><img src="assets/events/event-2025-1220-group.jpg" class="event-img"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="margin-top: 4rem;">
+        <h2 class="section-title">參加者回饋</h2>
+        <div class="swiper testimonial-swiper reveal">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">很喜歡履歷 check point 的環節<br>讓我們可以快速省視自己自己履歷<br>可以優化的地方！</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">兩位講師給了很多<br>如何撰寫中文和英文履歷的建議<br>也很喜歡最後的分組交流<br>了解到不同領域和得知更多活動資訊</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">透過這次活動<br>跟不同行銷領域的人交流<br>打開了眼界，也學到了很多<br>謝謝！</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">關於行銷的工作內容收獲很多<br>讓我這個新手小白知道<br>該從哪方面入門行銷領域</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">講者都講的超級好<br>可以認識不同性質的接案工作者<br>謝謝舉辦這個活動！</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">很喜歡這次的活動<br>認識到很多不同領域的人<br>但彼此都在同一個目標上努力著</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">大家辛苦了，場地非常棒<br>Y 世代的經驗背景非常厲害<br>受教良多</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">收穫很豐富<br>也有些問題終於得到解答<br>希望自己能轉職成功</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">感謝 Coco 每次都很用心<br>安排業界很有經驗的講師來分享<br>也很喜歡學員交流的時間</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">本來是 Coco 和大魚的粉絲<br>所以原本是抱著看偶像的心情 😆<br>謝謝你們舉辦這場活動<br>讓我對自己想要的東西<br>有更明確的嚮往</p>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-left quote-icon"></i>
+                        <p class="testimonial-text">流程設計的很棒<br>前面有很多提問與回答的暖身環節<br>在後面交流的時候<br>氣氛非常熱絡</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <div class="outro reveal">
+        <h2>To be continued…</h2>
+        <p style="text-align: center; margin-top: 10px; font-size: 1.2rem;">2026 我們還會繼續辦喔。</p>
+    </div>
+
+    <footer class="footer">
+        IG｜<a href="https://www.instagram.com/coco.career" target="_blank">@coco.career</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+        // 1. Generate Floating Bubbles & More Diverse Icons
+        const bgContainer = document.getElementById('bg-fixed');
+        // 新增更多相關 Icon: 畢業帽, 簡報, 握手, 擴音器, 趨勢圖, 文件
+        const iconClasses = [
+            'fa-laptop', 'fa-briefcase', 'fa-lightbulb', 'fa-pen-nib', 'fa-users', 'fa-comments', // 原有
+            'fa-user-graduate', 'fa-chalkboard-user', 'fa-handshake', 'fa-bullhorn', 'fa-chart-line', 'fa-file-powerpoint' // 新增
+        ];
+
+        // 增加氣泡數量
+        for(let i=0; i<15; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const size = Math.random() * 60 + 20 + 'px';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            bubble.style.animationDelay = (Math.random() * 5) + 's';
+            bgContainer.appendChild(bubble);
+        }
+
+        // 增加 Icon 數量 (增加到 20 個)
+        for(let i=0; i<20; i++) {
+            const icon = document.createElement('i');
+            icon.classList.add('fas', iconClasses[Math.floor(Math.random() * iconClasses.length)], 'float-icon');
+            icon.style.fontSize = (Math.random() * 30 + 15) + 'px';
+            icon.style.left = Math.random() * 95 + '%';
+            icon.style.top = Math.random() * 95 + '%';
+            icon.style.animationDelay = (Math.random() * 3) + 's';
+            icon.style.animationDuration = (Math.random() * 5 + 10) + 's';
+            bgContainer.appendChild(icon);
+        }
+
+        // 2. Toggle Function for Hosts/TA thoughts
+        function toggleThoughts(button) {
+            const container = button.closest('.person-info');
+            const thoughtsBlock = container.querySelector('.thoughts-block');
+            const btnTextSpan = button.querySelector('span');
+            
+            thoughtsBlock.classList.toggle('active');
+            button.classList.toggle('active');
+            
+            if (thoughtsBlock.classList.contains('active')) {
+                btnTextSpan.textContent = '收起心聲';
+            } else {
+                // 判斷是 Coco 還是大魚來恢復原始文字
+                if(container.querySelector('h3').textContent.includes('COCO')) {
+                    btnTextSpan.textContent = '閱讀辦活動的初衷';
+                } else {
+                    btnTextSpan.textContent = '閱讀大魚的心聲';
+                }
+            }
+        }
+
+        // 3. Initialize Event Swipers
+        const eventSwipers = document.querySelectorAll('.event-swiper');
+        eventSwipers.forEach(el => {
+            new Swiper(el, {
+                loop: true,
+                speed: 600,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: el.querySelector('.swiper-pagination'),
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: el.querySelector('.swiper-button-next'),
+                    prevEl: el.querySelector('.swiper-button-prev'),
+                },
+            });
+        });
+
+        // 4. Initialize Testimonial Swiper
+        new Swiper('.testimonial-swiper', {
+            loop: true,
+            speed: 800,
+            spaceBetween: 30,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                320: { slidesPerView: 1 },
+                768: { slidesPerView: 2 }
+            }
+        });
+
+        // 5. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+            revealElements.forEach((el) => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Trigger once on load
+
+    </script>
+</body>
+</html>
